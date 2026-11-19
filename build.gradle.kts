@@ -45,6 +45,12 @@ dependencies {
 	testAnnotationProcessor("org.projectlombok:lombok")
 }
 
+dependencyManagement {
+	imports {
+		mavenBom("com.fasterxml.jackson:jackson-bom:2.22.4")
+	}
+}
+
 tasks.withType<Test> {
 	useJUnitPlatform()
 }
