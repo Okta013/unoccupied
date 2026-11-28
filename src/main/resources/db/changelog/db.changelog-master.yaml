@@ -1,1 +1,4 @@
-databaseChangeLog: []
+databaseChangeLog:
+  - include:
+      file: v1/master.yml
+      relativeToChangelogFile: true
