@@ -1,0 +1,4 @@
+databaseChangeLog:
+  - include:
+      file: ddl/20261128-01-create-table-users.sql
+      relativeToChangelogFile: true

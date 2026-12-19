@@ -2,6 +2,7 @@ package ru.anikeeva.unoccupied.security;
 
 import java.util.Collection;
 import java.util.Collections;
+import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 import org.springframework.core.convert.converter.Converter;
@@ -30,7 +31,8 @@ public class KeycloakRoleConverter implements Converter<Jwt, Collection<GrantedA
     return roles.stream()
         .filter(String.class::isInstance)
         .map(String.class::cast)
-        .map(role -> role.startsWith(ROLE_PREFIX) ? role : ROLE_PREFIX + role.toUpperCase())
+        .map(role -> role.startsWith(ROLE_PREFIX) ? role : ROLE_PREFIX + role.toUpperCase(
+            Locale.ROOT))
         .map(SimpleGrantedAuthority::new)
         .collect(Collectors.toUnmodifiableSet());
   }
